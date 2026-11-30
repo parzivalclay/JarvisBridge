@@ -1,0 +1,39 @@
+name: Build JarvisBridge.exe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pyinstaller
+
+      - name: Build single-file exe
+        run: python -m PyInstaller --noconsole --onefile --name JarvisBridge jarvis_bridge.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JarvisBridge
+          path: dist/JarvisBridge.exe
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: JarvisBridge v${{ github.run_number }}
+          files: dist/JarvisBridge.exe
+          make_latest: true
