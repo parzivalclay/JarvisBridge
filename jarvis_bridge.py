@@ -12,7 +12,7 @@ import urllib.request
 from tkinter import messagebox, scrolledtext, simpledialog
 
 APP_NAME = "JarvisBridge"
-MODEL = "gemini-2.0-flash"
+MODEL = "gemini-3.8-flash"
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % MODEL
 CONFIG_DIR = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), APP_NAME)
 CONFIG_PATH = os.path.join(CONFIG_DIR, "config.json")
